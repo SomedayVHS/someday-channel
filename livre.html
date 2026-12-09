@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOMEDAY — Le livre : Vidéoclub, volume 1</title>
+  <meta name="description" content="Vidéoclub, volume 1 : 31 films des années 80 et 90, notices réécrites, 62 visuels et six rayons. Le livre SOMEDAY VHS à télécharger en PDF." />
+  <link rel="canonical" href="https://someday-vhs.com/livre.html" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SOMEDAY" />
+  <meta property="og:title" content="Le livre — Vidéoclub, volume 1 — SOMEDAY" />
+  <meta property="og:description" content="31 films des années 80 et 90, six rayons. Le livre SOMEDAY VHS à télécharger en PDF." />
+  <meta property="og:url" content="https://someday-vhs.com/livre.html" />
+  <meta property="og:image" content="https://someday-vhs.com/livre-volume-1-og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --black: #0f0c08; --white: #e8e0d0; --dim: #6b6660; --accent: #8b4a2b; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--black); color: var(--white); font-family: Arial, Helvetica, sans-serif; font-weight: 300; overflow-x: hidden; }
+    body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E"); opacity: 0.035; pointer-events: none; z-index: 1000; }
+    body::after { content: ''; position: fixed; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0px, transparent 2px, rgba(0,0,0,0.08) 2px, rgba(0,0,0,0.08) 4px); pointer-events: none; z-index: 999; }
+
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 2rem; background: linear-gradient(to bottom, rgba(15,12,8,0.95), transparent); }
+    .nav-back { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; letter-spacing: 0.25em; color: var(--dim); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+    .nav-back:hover { color: var(--white); }
+    .nav-logo { font-family: Arial, Helvetica, sans-serif; font-weight: 900; font-size: 1.3rem; letter-spacing: 0.3em; color: var(--white); text-decoration: none; opacity: 0.5; }
+
+    .hero { min-height: 45vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 8rem 2rem 4rem; background: radial-gradient(ellipse at 40% 60%, #0a0e12 0%, var(--black) 65%); border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .hero-inner { max-width: 900px; margin: 0 auto; width: 100%; }
+    .ep-label { font-family: 'IBM Plex Mono', monospace; font-size: 0.65rem; letter-spacing: 0.4em; color: var(--accent); text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+    .ep-label::after { content: ''; height: 1px; width: 60px; background: var(--accent); opacity: 0.4; }
+    .hero-title { font-family: Arial, Helvetica, sans-serif; font-weight: 900; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 0.92; letter-spacing: 0.02em; color: var(--white); margin-bottom: 1rem; max-width: 900px; }
+    .hero-sub { font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; line-height: 1.7; color: var(--dim); max-width: 560px; }
+
+    .content { max-width: 860px; margin: 0 auto; padding: 4rem 2rem 8rem; }
+
+    .episode-list { display: flex; flex-direction: column; gap: 0; }
+
+    .episode {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.2s;
+    }
+    .episode:hover { opacity: 0.7; }
+
+    .ep-num { font-family: 'IBM Plex Mono', monospace; font-size: 0.75rem; letter-spacing: 0.15em; color: var(--accent); white-space: nowrap; }
+    .ep-info { flex: 1; }
+    .series-title { font-family: Arial, Helvetica, sans-serif; font-weight: 900; font-size: 1.6rem; letter-spacing: 0.03em; color: var(--white); margin-bottom: 0.2rem; }
+    .ep-meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; color: var(--dim); }
+    .ep-badge {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--dim);
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 0.5rem 1rem;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .episode:hover .ep-badge { color: var(--white); border-color: rgba(255,255,255,0.3); }
+
+    footer { padding: 3rem 2rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); }
+    .footer-nav { display: flex; justify-content: center; gap: 2rem; margin-top: 1rem; }
+    .footer-nav a { font-family: 'IBM Plex Mono', monospace; font-size: 0.6rem; letter-spacing: 0.25em; color: var(--dim); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--white); }
+
+    @media (max-width: 600px) {
+      .episode { flex-wrap: wrap; gap: 0.75rem; }
+    }
+  
+    .book { display: grid; grid-template-columns: 300px 1fr; gap: 3rem; align-items: start; }
+    .book-cover { display: block; width: 100%; height: auto; box-shadow: 0 18px 50px rgba(0,0,0,.6); border: 1px solid rgba(255,255,255,.08); }
+    .book-lead { font-family: Arial, Helvetica, sans-serif; font-size: 1.15rem; line-height: 1.6; color: var(--white); margin-bottom: 1.25rem; }
+    .book-text { font-size: .98rem; line-height: 1.7; color: #b9b2a6; margin-bottom: 1.5rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.75rem 0 .75rem; }
+    .btn { display: inline-flex; align-items: center; gap: .75rem; font-family: 'IBM Plex Mono', monospace; font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; padding: 1rem 1.4rem; border: 1px solid var(--accent); color: var(--white); transition: background .2s, color .2s; }
+    .btn.primary { background: var(--accent); }
+    .btn:hover { background: var(--white); color: var(--black); border-color: var(--white); }
+    .file-meta { font-family: 'IBM Plex Mono', monospace; font-size: .7rem; letter-spacing: .08em; color: var(--dim); }
+    .shelves { margin-top: 4rem; border-top: 1px solid rgba(255,255,255,.08); padding-top: 2.5rem; }
+    .shelves h2 { font-family: Arial, Helvetica, sans-serif; font-weight: 900; font-size: 1.5rem; letter-spacing: .03em; margin-bottom: 1.5rem; }
+    .shelf-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem 2.5rem; }
+    .shelf h3 { font-family: 'IBM Plex Mono', monospace; font-size: .72rem; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); margin-bottom: .75rem; font-weight: 400; }
+    .shelf ul { list-style: none; }
+    .shelf li { font-size: .92rem; line-height: 1.9; color: var(--white); border-bottom: 1px solid rgba(255,255,255,.05); }
+    @media (max-width: 700px) { .book { grid-template-columns: 1fr; gap: 2rem; } .book-cover { max-width: 280px; margin: 0 auto; } }
+  </style>
+  <link rel="stylesheet" href="theme.css" />
+<!-- vhs-fx -->
+<link rel="stylesheet" href="vhs-fx.css">
+<script>try{var s=sessionStorage,t=+s.getItem('someday-rw');s.removeItem('someday-rw');if(t&&Date.now()-t<6000)document.documentElement.classList.add('rw-in')}catch(e){}</script>
+<!-- /vhs-fx -->
+<link rel="stylesheet" href="pages-peps.css">
+</head>
+<body class="pp" data-pp="videoclub">
+
+  <header class="header" id="top">
+    <a href="index.html" class="logo" aria-label="SOMEDAY, accueil">SOMEDAY<span>LES FILMS QU'ON N'OUBLIE PAS.</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a>
+      <a href="videoclub.html">Vidéoclub</a>
+      <a href="series-tv-cultes.html" class="opt">Séries TV</a>
+      <a href="classiques.html" class="opt">Classiques</a>
+      <a href="podcast.html">Podcast</a>
+      <a href="boutique.html" class="accent">Boutique</a>
+      <a href="videoclub.html#q" class="search" aria-label="Rechercher un film">⌕</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="ep-label">Le livre</div>
+      <h1 class="hero-title">Vidéoclub, volume&nbsp;1</h1>
+      <p class="hero-sub">Les films qu'on aimait louer. Ceux qu'on a oublié de revoir. 31 films, 6 rayons : ce soir, on rembobine.</p>
+    </div>
+  </section>
+
+  <main class="content">
+    <div class="book">
+      <img class="book-cover" src="livre-volume-1-couverture.jpg" width="910" height="1287" alt="Couverture du livre SOMEDAY VHS, Vidéoclub volume 1 : un vidéoclub éclairé d'une lampe, avec des cassettes sur le comptoir." />
+      <div>
+        <p class="book-lead">Poussez la porte. La clochette tinte, il pleut dehors, et la soirée n'a pas encore de titre.</p>
+        <p class="book-text">Ce volume réunit trente et un films des années 80 et 90. Certains n'ont jamais quitté nos souvenirs, d'autres attendent une seconde rencontre. Chaque jaquette ouvre une porte : une histoire de tournage, une atmosphère, des personnages à rencontrer. Soixante-deux visuels, six rayons, et des sources à ouvrir en scannant un code.</p>
+        <div class="btn-row">
+          <a class="btn primary" href="someday-vhs-volume-1.pdf" download>Télécharger le PDF <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="someday-vhs-volume-1.pdf" target="_blank" rel="noopener">Lire en ligne <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="file-meta">PDF · 47 pages · format A4 · 23,8 Mo</p>
+      </div>
+    </div>
+
+    <div class="shelves">
+      <h2>Au sommaire</h2>
+      <div class="shelf-grid">
+        <div class="shelf"><h3>Action</h3><ul><li>Dans les griffes du dragon rouge</li><li>Harley Davidson et l’homme aux santiags</li><li>Terminal Velocity</li><li>Dark Angel</li><li>Le Dernier Samaritain</li><li>La Prise de Beverly Hills (bonus)</li></ul></div>
+        <div class="shelf"><h3>Polar</h3><ul><li>Hot Spot</li><li>Guet-apens</li><li>Vengeance froide</li><li>Dead Bang</li><li>Randonnée pour un tueur</li></ul></div>
+        <div class="shelf"><h3>Comédie</h3><ul><li>Fantômes en fête</li><li>Hudson Hawk</li><li>Une créature de rêve</li><li>Nuit de folie</li><li>Espion junior</li></ul></div>
+        <div class="shelf"><h3>Horreur</h3><ul><li>Vampire, vous avez dit vampire ?</li><li>Vampires</li><li>Braindead</li><li>Evil Dead</li><li>House</li></ul></div>
+        <div class="shelf"><h3>Science-fiction et fantastique</h3><ul><li>New York 1997</li><li>Runaway, l’évadé du futur</li><li>Flash Gordon</li><li>Krull</li><li>Rocketeer</li></ul></div>
+        <div class="shelf"><h3>Aventure et famille</h3><ul><li>L’Aventure intérieure</li><li>Le Secret de la pyramide</li><li>The Monster Squad</li><li>The Pagemaster</li><li>Les Maîtres de l’univers</li></ul></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot-id"><a class="footer-logo" href="index.html">SOMEDAY</a>
+      <p class="signature-prod">SOMEDAY est une série documentaire de <a href="https://somedayvhs.github.io/SomedayStudio/">Someday Studio</a>, studio de création basé à Lyon.</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="index.html">← Accueil</a>
+      <a href="videoclub.html#episodes">Le vidéoclub</a>
+    </nav>
+  </footer>
+
+<!-- vhs-fx --><script src="vhs-fx.js" defer></script><!-- /vhs-fx -->
+</body>
+</html>
